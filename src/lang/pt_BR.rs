@@ -785,5 +785,11 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("accessibility_disclosure_title", "O RustDesk precisa da permissão de Acessibilidade"),
         ("accessibility_disclosure_tip", "O RustDesk usa o serviço de Acessibilidade do Android para que um técnico autorizado possa controlar este aparelho remotamente (toques, digitação e navegação) durante uma sessão iniciada por você. Isso só acontece com o seu consentimento: cada sessão precisa ser aceita por você, e você pode encerrá-la ou desativar este serviço a qualquer momento. Nenhum dado obtido por este serviço é coletado, armazenado ou compartilhado."),
         ("Accept and continue", "Aceitar e continuar"),
+        ("receive-folder-title", "Pasta de recebimento"),
+        ("receive-folder-default", "Pasta do aplicativo (padrão)"),
+        ("receive-folder-reset", "Voltar para a pasta do aplicativo"),
+        ("receive-folder-saved-tip", "Salvo em"),
+        ("receive-folder-failed-tip", "Não foi possível salvar na pasta de recebimento; o arquivo ficou na pasta do aplicativo."),
+        ("receive-folder-lost-access-tip", "O acesso à pasta de recebimento foi perdido; o arquivo ficou na pasta do aplicativo. Escolha a pasta de novo em Configurações."),
     ].iter().cloned().collect();
 }

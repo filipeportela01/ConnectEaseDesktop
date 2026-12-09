@@ -58,6 +58,7 @@ class MainActivity : FlutterActivity() {
         data class ImportFiles(val result: MethodChannel.Result) : PendingPicker()
         data class ExportFile(val source: File, val result: MethodChannel.Result) : PendingPicker()
         data class ImportDirectory(val result: MethodChannel.Result) : PendingPicker()
+        data class ReceiveDir(val result: MethodChannel.Result) : PendingPicker()
         data class ExportFiles(
             val sources: List<File>,
             val rejected: Int,
@@ -214,6 +215,26 @@ class MainActivity : FlutterActivity() {
                 }
                 runOnUiThread {
                     pending.result.success(mapOf("exported" to exported, "failed" to failed))
+                }
+            }
+            return
+        }
+        if (requestCode == REQ_PICK_RECEIVE_DIR) {
+            val pending = pendingPicker as? PendingPicker.ReceiveDir ?: return
+            pendingPicker = null
+            val treeUri = data?.data
+            if (resultCode != Activity.RESULT_OK || treeUri == null) {
+                pending.result.success(null)
+                return
+            }
+            thread {
+                try {
+                    val name = treeDisplayName(treeUri) ?: treeUri.lastPathSegment.orEmpty()
+                    ReceiveFolder.save(this, treeUri, name)
+                    runOnUiThread { pending.result.success(name) }
+                } catch (e: Exception) {
+                    Log.e(logTag, "Failed to save receive folder", e)
+                    runOnUiThread { pending.result.error("receive_dir_failed", e.message, null) }
                 }
             }
             return
@@ -629,6 +650,36 @@ class MainActivity : FlutterActivity() {
                             }
                         }
                     }
+                }
+                PICK_RECEIVE_DIR -> {
+                    if (pendingPicker != null) {
+                        result.error("picker_in_progress", "Another document picker is already open", null)
+                    } else {
+                        pendingPicker = PendingPicker.ReceiveDir(result)
+                        try {
+                            startActivityForResult(
+                                Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).apply {
+                                    addFlags(
+                                        Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                                            Intent.FLAG_GRANT_WRITE_URI_PERMISSION or
+                                            Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
+                                    )
+                                    putExtra(Intent.EXTRA_TITLE, "Select the receive folder")
+                                },
+                                REQ_PICK_RECEIVE_DIR
+                            )
+                        } catch (e: Exception) {
+                            pendingPicker = null
+                            result.error("picker_unavailable", e.message, null)
+                        }
+                    }
+                }
+                GET_RECEIVE_DIR -> {
+                    result.success(ReceiveFolder.get(this)?.second)
+                }
+                CLEAR_RECEIVE_DIR -> {
+                    ReceiveFolder.clear(this)
+                    result.success(true)
                 }
                 GET_VALUE -> {
                     if (call.arguments is String) {

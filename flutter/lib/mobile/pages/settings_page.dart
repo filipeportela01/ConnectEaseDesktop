@@ -106,6 +106,7 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
   var _isUsingPublicServer = false;
   var _allowAskForNoteAtEndOfConnection = false;
   var _preventSleepWhileConnected = true;
+  String? _receiveDirName;
 
   _SettingsState() {
     _enableAbr = option2bool(
@@ -155,6 +156,22 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
         mainGetLocalBoolOptionSync(kOptionEnableShowTerminalExtraKeys);
   }
 
+  Future<void> _pickReceiveDir() async {
+    gFFI.ffiModel.beginAndroidDocumentPicker();
+    try {
+      final name = await gFFI
+          .invokeMethodWithResult<String>(AndroidChannel.kPickReceiveDir);
+      if (name != null && mounted) {
+        setState(() => _receiveDirName = name);
+      }
+    } catch (e) {
+      debugPrint('Failed to pick receive folder: $e');
+      showToast(translate('Failed'));
+    } finally {
+      gFFI.ffiModel.endAndroidDocumentPicker();
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -171,6 +188,15 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
 
       if (await checkAndUpdateStartOnBoot()) {
         update = true;
+      }
+
+      if (isAndroid) {
+        final receiveDirName = await gFFI
+            .invokeMethodWithResult<String>(AndroidChannel.kGetReceiveDir);
+        if (receiveDirName != _receiveDirName) {
+          update = true;
+          _receiveDirName = receiveDirName;
+        }
       }
 
       // start on boot depends on ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS and SYSTEM_ALERT_WINDOW
@@ -765,6 +791,25 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
                 onPressed: (context) {
                   changeSocks5Proxy();
                 }),
+          if (isAndroid && !bind.isOutgoingOnly())
+            SettingsTile(
+                title: Text(translate('receive-folder-title')),
+                description: Text(_receiveDirName?.isNotEmpty == true
+                    ? _receiveDirName!
+                    : translate('receive-folder-default')),
+                leading: Icon(Icons.folder_open),
+                trailing: _receiveDirName == null
+                    ? null
+                    : IconButton(
+                        tooltip: translate('receive-folder-reset'),
+                        icon: Icon(Icons.undo),
+                        onPressed: () async {
+                          await gFFI.invokeMethod(
+                              AndroidChannel.kClearReceiveDir);
+                          setState(() => _receiveDirName = null);
+                        },
+                      ),
+                onPressed: (context) => _pickReceiveDir()),
           if (isAndroid && !bind.isOutgoingOnly())
             SettingsTile(
                 title: Text(translate('Deploy')),

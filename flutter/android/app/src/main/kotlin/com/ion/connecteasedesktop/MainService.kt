@@ -51,6 +51,7 @@ const val DEFAULT_NOTIFY_TITLE = "ConnectEase"
 const val DEFAULT_NOTIFY_TEXT = "Service is running"
 const val DEFAULT_NOTIFY_ID = 1
 const val NOTIFY_ID_OFFSET = 100
+const val RECEIVE_NOTIFY_ID = 2
 
 const val MIME_TYPE = MediaFormat.MIMETYPE_VIDEO_VP9
 
@@ -165,6 +166,11 @@ class MainService : Service() {
                 } catch (e: JSONException) {
                     e.printStackTrace()
                 }
+            }
+            "file_received" -> {
+                val handler = serviceHandler
+                val task = Runnable { onFileReceived(arg1) }
+                if (handler != null) handler.post(task) else Thread(task).start()
             }
             "stop_capture" -> {
                 Log.d(logTag, "from rust:stop_capture")
@@ -986,6 +992,33 @@ class MainService : Service() {
             PendingIntent.getService(this, 111, intent, FLAG_IMMUTABLE)
         } else {
             PendingIntent.getService(this, 111, intent, FLAG_UPDATE_CURRENT)
+        }
+    }
+
+    private fun onFileReceived(payload: String) {
+        try {
+            val json = JSONObject(payload)
+            val basePath = json.getString("path")
+            val array = json.getJSONArray("files")
+            val names = (0 until array.length()).map { array.getString(it) }
+            val result = ReceiveFolder.moveReceived(this, basePath, names) ?: return
+            if (result.moved == 0 && result.failed == 0) return
+            val text = when {
+                result.lostAccess -> translate("receive-folder-lost-access-tip")
+                result.failed > 0 -> translate("receive-folder-failed-tip")
+                else -> "${translate("receive-folder-saved-tip")}: ${result.folderName ?: ""}"
+            }
+            val notification = NotificationCompat.Builder(this, notificationChannel)
+                .setSmallIcon(R.mipmap.ic_stat_logo)
+                .setAutoCancel(true)
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+                .setContentTitle(translate("Transfer file"))
+                .setContentText(text)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+                .build()
+            notificationManager.notify(RECEIVE_NOTIFY_ID, notification)
+        } catch (e: Exception) {
+            Log.e(logTag, "onFileReceived failed", e)
         }
     }
 

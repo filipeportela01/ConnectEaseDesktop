@@ -282,5 +282,11 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("relay-fallback-delay-tip", "How long a relay connection that is already up waits for the direct WebRTC connection before it is used instead. Raise it to give a slow direct connection more time to win; lower it to settle on the relay sooner on networks where a direct connection cannot be made. Leave empty for the default of 2.5 seconds."),
         ("accessibility_disclosure_title", "RustDesk needs the Accessibility permission"),
         ("accessibility_disclosure_tip", "RustDesk uses the Android Accessibility service so that an authorized technician can control this device remotely (taps, typing and navigation) during a remote session started by you. This only happens with your consent: every session must be accepted by you, and you can end it or turn this service off at any time. No data obtained through this service is collected, stored or shared."),
+        ("receive-folder-title", "Receive folder"),
+        ("receive-folder-default", "App folder (default)"),
+        ("receive-folder-reset", "Use the app folder"),
+        ("receive-folder-saved-tip", "Saved to"),
+        ("receive-folder-failed-tip", "Could not save to the receive folder; the file was kept in the app folder."),
+        ("receive-folder-lost-access-tip", "Access to the receive folder was lost; the file was kept in the app folder. Choose the folder again in Settings."),
     ].iter().cloned().collect();
 }

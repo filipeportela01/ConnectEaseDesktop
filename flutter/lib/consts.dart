@@ -469,6 +469,9 @@ class AndroidChannel {
   static final kPickImportDirectory = "pick_import_directory";
   static final kImportDirectory = "import_directory";
   static final kExportFiles = "export_files";
+  static final kPickReceiveDir = "pick_receive_dir";
+  static final kGetReceiveDir = "get_receive_dir";
+  static final kClearReceiveDir = "clear_receive_dir";
 }
 
 /// flutter/packages/flutter/lib/src/services/keyboard_key.dart -> _keyLabels
