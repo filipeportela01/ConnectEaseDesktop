@@ -43,6 +43,7 @@ const val REQ_EXPORT_FILE = 301
 const val REQ_IMPORT_FILES = 302
 const val REQ_IMPORT_DIRECTORY = 303
 const val REQ_EXPORT_FILES = 304
+const val REQ_PICK_RECEIVE_DIR = 305
 
 // Activity responseCode
 const val RES_FAILED = -100
@@ -58,6 +59,9 @@ const val EXPORT_FILE = "export_file"
 const val PICK_IMPORT_DIRECTORY = "pick_import_directory"
 const val IMPORT_DIRECTORY = "import_directory"
 const val EXPORT_FILES = "export_files"
+const val PICK_RECEIVE_DIR = "pick_receive_dir"
+const val GET_RECEIVE_DIR = "get_receive_dir"
+const val CLEAR_RECEIVE_DIR = "clear_receive_dir"
 const val GET_VALUE = "get_value"
 
 const val KEY_IS_SUPPORT_VOICE_CALL = "KEY_IS_SUPPORT_VOICE_CALL"
@@ -65,6 +69,8 @@ const val KEY_IS_SUPPORT_VOICE_CALL = "KEY_IS_SUPPORT_VOICE_CALL"
 const val KEY_SHARED_PREFERENCES = "KEY_SHARED_PREFERENCES"
 const val KEY_START_ON_BOOT_OPT = "KEY_START_ON_BOOT_OPT"
 const val KEY_APP_DIR_CONFIG_PATH = "KEY_APP_DIR_CONFIG_PATH"
+const val KEY_RECEIVE_TREE_URI = "KEY_RECEIVE_TREE_URI"
+const val KEY_RECEIVE_TREE_NAME = "KEY_RECEIVE_TREE_NAME"
 
 @SuppressLint("ConstantLocale")
 val LOCAL_NAME = Locale.getDefault().toString()

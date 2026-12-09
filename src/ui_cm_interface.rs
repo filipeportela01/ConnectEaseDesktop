@@ -970,6 +970,26 @@ pub async fn start_listen<T: InvokeUiCM>(
     cm.remove_connection(current_id, true);
 }
 
+/// Tell the Android service that an incoming transfer finished, so it can move the
+/// files from the app-scoped folder to the receive folder chosen by the user (SAF).
+#[cfg(target_os = "android")]
+fn notify_android_file_received(job: &fs::TransferJob) {
+    if job.r#type != fs::JobType::Generic {
+        return;
+    }
+    let base = match &job.data_source {
+        fs::DataSource::FilePath(p) => p.to_string_lossy().to_string(),
+        _ => return,
+    };
+    let files: Vec<String> = job.files().iter().map(|f| f.name.clone()).collect();
+    let payload = serde_json::json!({ "path": base, "files": files }).to_string();
+    if let Err(e) =
+        scrap::android::call_main_service_set_by_name("file_received", Some(&payload), None)
+    {
+        log::warn!("failed to notify android about received files: {}", e);
+    }
+}
+
 #[cfg(not(any(target_os = "ios")))]
 async fn handle_fs(
     fs: ipc::FS,
@@ -1115,6 +1135,8 @@ async fn handle_fs(
                 job.modify_time();
                 send_raw(fs::new_done(id, file_num), tx);
                 tx_log.map(|tx| tx.send(serialize_transfer_job(&job, true, false, "")));
+                #[cfg(target_os = "android")]
+                notify_android_file_received(&job);
             }
         }
         ipc::FS::WriteError { id, file_num, err } => {
