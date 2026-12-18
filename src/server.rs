@@ -66,6 +66,8 @@ pub mod input_service {
     pub const NAME_CURSOR: &'static str = "";
     pub const NAME_POS: &'static str = "";
     pub const NAME_WINDOW_FOCUS: &'static str = "";
+    #[cfg(target_os = "ios")]
+    pub fn fix_key_down_timeout_at_exit() {}
 }
 
 mod connection;
