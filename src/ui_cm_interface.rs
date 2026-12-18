@@ -110,6 +110,11 @@ pub fn get_max_validated_files() -> usize {
 /// # Returns
 /// * `Ok(())` if within limit
 /// * `Err(String)` with error message if limit exceeded
+#[cfg(target_os = "ios")]
+pub fn check_file_count_limit(_file_count: usize) -> Result<(), String> {
+    Err("file transfer is not supported on iOS".to_owned())
+}
+
 #[cfg(not(any(target_os = "ios")))]
 pub fn check_file_count_limit(file_count: usize) -> Result<(), String> {
     let max_files = get_max_validated_files();
