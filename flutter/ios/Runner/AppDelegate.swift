@@ -1,5 +1,6 @@
 import UIKit
 import Flutter
+import UserNotifications
 
 @main
 @objc class AppDelegate: FlutterAppDelegate {
@@ -9,6 +10,8 @@ import Flutter
   ) -> Bool {
     GeneratedPluginRegistrant.register(with: self)
     dummyMethodToEnforceBundling();
+    // PROVA spike/ios-broadcast: a extensão de transmissão avisa ID, senha e memória por notificação.
+    UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
     

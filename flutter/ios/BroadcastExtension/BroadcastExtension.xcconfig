@@ -1,0 +1,2 @@
+// Versão e build do app (FLUTTER_BUILD_NAME/NUMBER) também na extensão, sem os Pods do Runner.
+#include? "../Flutter/Generated.xcconfig"
