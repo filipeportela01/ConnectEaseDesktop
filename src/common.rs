@@ -902,6 +902,16 @@ pub fn username() -> String {
 // Exactly the implementation of "whoami::hostname()".
 // This wrapper is to suppress warnings.
 #[inline(always)]
+#[cfg(target_os = "ios")]
+pub fn whoami_hostname() -> String {
+    let mut hostname =
+        hbb_common::whoami::fallible::hostname().unwrap_or_else(|_| "localhost".to_string());
+    hostname.make_ascii_lowercase();
+    hostname
+}
+
+#[inline(always)]
+#[cfg(not(target_os = "ios"))]
 pub fn whoami_hostname() -> String {
     let mut hostname = whoami::fallible::hostname().unwrap_or_else(|_| "localhost".to_string());
     hostname.make_ascii_lowercase();
