@@ -25,6 +25,17 @@ build consome. Tudo isso é injetado por quem compila.
 Os identificadores públicos são placeholders, resolvidos no momento do build:
 `__APP_ID__` (bundle id / `applicationId`) e `__COMPANY__`.
 
+Para que isso não se perca por descuido, o repositório tem `pre-commit` com `gitleaks` e
+uma checagem que recusa commit onde esses campos voltem a ser literais ou onde
+`DEVELOPMENT_TEAM` apareça preenchido:
+
+```bash
+pip install pre-commit && pre-commit install
+```
+
+Falso positivo do `gitleaks` se resolve com allowlist em `.gitleaks.toml`, nunca com
+`--no-verify`.
+
 ## Licença
 
 AGPL-3.0 — ver [LICENCE](LICENCE). Quem distribuir o app (inclusive pelas lojas) deve disponibilizar o código-fonte correspondente; o link está na tela "Sobre" e deve constar na descrição da loja.

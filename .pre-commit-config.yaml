@@ -1,0 +1,35 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0 # Get the latest from: https://github.com/pre-commit/pre-commit-hooks/tags
+    hooks:
+      - id: check-merge-conflict
+      - id: detect-private-key
+
+  # Nenhuma credencial entra neste repositorio. Falso positivo se resolve com
+  # allowlist em .gitleaks.toml, nunca com --no-verify.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.4 # Get the latest from: https://github.com/gitleaks/gitleaks/tags
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      # Identificador publico e Team ID nao sao versionados aqui: o repositorio
+      # guarda placeholders e quem compila resolve. Este hook confere o
+      # INVARIANTE (o campo continua sendo o placeholder) em vez de procurar
+      # nomes proibidos -- uma lista de nomes proibidos teria de escreve-los
+      # neste repositorio, que e exatamente o que se quer evitar.
+      - id: check-identity
+        name: identificador publico deve continuar como placeholder
+        language: python
+        entry: python res/check-identity.py
+        files: |
+          (?x)^(
+            flutter/android/app/build\.gradle|
+            flutter/android/app/src/[^/]+/AndroidManifest\.xml|
+            flutter/android/app/src/main/kotlin/.*\.kt|
+            flutter/android/fastlane/Appfile|
+            flutter/(ios|macos)/Runner\.xcodeproj/project\.pbxproj|
+            flutter/(ios|macos)/.*\.(plist|xcconfig)|
+            Cargo\.toml
+          )$

@@ -175,7 +175,27 @@ elseif(VCPKG_TARGET_IS_OSX)
 --enable-hwaccel=h264_videotoolbox,hevc_videotoolbox \
 ")
 elseif(VCPKG_TARGET_IS_IOS)
-    string(APPEND OPTIONS "\
+    if(VCPKG_TARGET_ARCHITECTURE STREQUAL "x64")
+        execute_process(
+            COMMAND xcrun --sdk iphonesimulator --show-sdk-path
+            OUTPUT_VARIABLE IOS_SIM_SYSROOT
+            OUTPUT_STRIP_TRAILING_WHITESPACE
+        )
+        if(NOT IOS_SIM_SYSROOT)
+            message(FATAL_ERROR "SDK do simulador iOS nao encontrado (xcrun --sdk iphonesimulator)")
+        endif()
+        set(IOS_SIM_FLAGS "-arch x86_64 -isysroot ${IOS_SIM_SYSROOT} -mios-simulator-version-min=13.0")
+        string(APPEND OPTIONS "\
+--arch=x86_64 \
+--disable-autodetect \
+--disable-hwaccels \
+--disable-encoders \
+--disable-videotoolbox \
+--extra-cflags=\"${IOS_SIM_FLAGS}\" \
+--extra-ldflags=\"${IOS_SIM_FLAGS}\" \
+")
+    else()
+        string(APPEND OPTIONS "\
 --arch=arm64 \
 --disable-autodetect \
 --disable-hwaccels \
@@ -184,6 +204,7 @@ elseif(VCPKG_TARGET_IS_IOS)
 --extra-cflags=\"-arch arm64 -mios-version-min=8.0 -fembed-bitcode\" \
 --extra-ldflags=\"-arch arm64 -mios-version-min=8.0 -fembed-bitcode\" \
 ")
+    endif()
 elseif(VCPKG_CMAKE_SYSTEM_NAME STREQUAL "Android")
     string(APPEND OPTIONS "\
 --target-os=android \

@@ -1,5 +1,4 @@
-# VCPKG_OSX_ARCHITECTURES e obrigatorio: sem ele o -arch cai no do host e o ffmpeg
-# compila a assembly x86 para arm64
+# Alvo: simulador iOS em x86_64. Sem OSX_ARCHITECTURES/SYSROOT o -arch cai no do host.
 set(VCPKG_TARGET_ARCHITECTURE x64)
 set(VCPKG_CRT_LINKAGE dynamic)
 set(VCPKG_LIBRARY_LINKAGE static)
