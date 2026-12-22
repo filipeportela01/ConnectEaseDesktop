@@ -25,7 +25,8 @@ CAMPOS = (
     ("Appfile", re.compile(r'package_name\(\s*"([^"]+)"'), "package_name", ""),
     ("Appfile", re.compile(r'app_identifier\(\s*"([^"]+)"'), "app_identifier", ""),
     ("Cargo.toml", re.compile(r'(?m)^\s*identifier\s*=\s*"([^"]+)"'), "identifier", ""),
-    (".kt", re.compile(r"(?m)^\s*package\s+([\w.]+)\s*$"), "package", ""),
+    # so os fontes do app: outros modulos tem pacote proprio (ex.: `package ffi`)
+    (".kt", re.compile(r"(?m)^\s*package\s+([\w.]+)\s*$"), "package", "/kotlin/app/"),
 )
 
 TEAM_ID = re.compile(r'DEVELOPMENT_TEAM\s*=\s*"?([A-Z0-9]{10})"?\s*;')
