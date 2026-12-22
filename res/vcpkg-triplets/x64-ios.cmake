@@ -5,3 +5,6 @@ set(VCPKG_LIBRARY_LINKAGE static)
 set(VCPKG_CMAKE_SYSTEM_NAME iOS)
 set(VCPKG_OSX_ARCHITECTURES x86_64)
 set(VCPKG_OSX_SYSROOT iphonesimulator)
+
+# nasm emite objeto fora do Mach-O aqui; sem SIMD nenhum port monta .asm
+set(VCPKG_CMAKE_CONFIGURE_OPTIONS "-DWITH_SIMD=OFF")

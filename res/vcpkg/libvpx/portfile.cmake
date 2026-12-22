@@ -219,7 +219,7 @@ else()
         elseif(VCPKG_TARGET_ARCHITECTURE STREQUAL arm64)
             set(LIBVPX_TARGET "arm64-darwin-gcc")
         elseif(VCPKG_TARGET_ARCHITECTURE STREQUAL x64)
-            # sem SIMD x86 nao ha .asm para montar; o sysroot do simulador o configure ja poe
+            # sysroot do simulador o configure ja poe; SIMD off por precaucao, mesmo caso do aom
             set(LIBVPX_TARGET "x86_64-iphonesimulator-gcc")
             set(OPTIONS "${OPTIONS} --disable-mmx")
         else()

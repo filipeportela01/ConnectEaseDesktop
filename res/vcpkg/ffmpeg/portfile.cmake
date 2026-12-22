@@ -187,6 +187,7 @@ elseif(VCPKG_TARGET_IS_IOS)
         set(IOS_SIM_FLAGS "-arch x86_64 -isysroot ${IOS_SIM_SYSROOT} -mios-simulator-version-min=13.0")
         string(APPEND OPTIONS "\
 --arch=x86_64 \
+--disable-asm \
 --disable-autodetect \
 --disable-hwaccels \
 --disable-encoders \
