@@ -1,4 +1,4 @@
-package com.ion.connecteasedesktop
+package __APP_ID__
 
 import android.app.Application
 import android.util.Log

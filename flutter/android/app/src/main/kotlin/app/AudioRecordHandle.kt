@@ -1,4 +1,4 @@
-package com.ion.connecteasedesktop
+package __APP_ID__
 
 import ffi.FFI
 

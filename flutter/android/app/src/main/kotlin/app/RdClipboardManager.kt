@@ -1,4 +1,4 @@
-package com.ion.connecteasedesktop
+package __APP_ID__
 
 import java.nio.ByteBuffer
 import java.util.Timer

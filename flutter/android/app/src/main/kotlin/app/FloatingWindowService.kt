@@ -1,4 +1,4 @@
-package com.ion.connecteasedesktop
+package __APP_ID__
 
 import android.annotation.SuppressLint
 import android.app.PendingIntent

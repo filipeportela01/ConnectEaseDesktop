@@ -2,13 +2,13 @@
 
 Última atualização: 14/10/2026
 
-O ConnectEaseDesktop é um aplicativo de acesso remoto desenvolvido pela ION Sistemas, baseado no projeto de código aberto RustDesk.
+O ConnectEaseDesktop é um aplicativo de acesso remoto desenvolvido pela __COMPANY__, baseado no projeto de código aberto RustDesk.
 
 ## Dados tratados
 
 - **Identificador do dispositivo (ID) e nome do dispositivo**: usados para que outros dispositivos encontrem este aparelho no servidor de conexão.
 - **Endereço IP**: necessário para estabelecer a conexão entre os dispositivos.
-- **Conteúdo da sessão remota** (tela, áudio, entradas de teclado/mouse, área de transferência e arquivos transferidos): trafega de forma criptografada entre os dispositivos conectados e **não é armazenado** pelos servidores da ION Sistemas.
+- **Conteúdo da sessão remota** (tela, áudio, entradas de teclado/mouse, área de transferência e arquivos transferidos): trafega de forma criptografada entre os dispositivos conectados e **não é armazenado** pelos servidores da __COMPANY__.
 - **Conta e catálogo de endereços** (somente se você fizer login): nome de usuário e lista de dispositivos salvos.
 
 ## Permissões no Android
@@ -22,7 +22,7 @@ Toda sessão precisa ser aceita no dispositivo controlado ou autorizada com senh
 
 ## Servidores
 
-As conexões são intermediadas por servidores operados pela ION Sistemas. Os registros técnicos (ID, IP e horário de conexão) são mantidos apenas pelo tempo necessário à operação e segurança do serviço.
+As conexões são intermediadas por servidores operados pela __COMPANY__. Os registros técnicos (ID, IP e horário de conexão) são mantidos apenas pelo tempo necessário à operação e segurança do serviço.
 
 ## Compartilhamento
 
