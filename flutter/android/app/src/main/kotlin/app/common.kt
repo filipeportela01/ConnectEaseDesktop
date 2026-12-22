@@ -1,4 +1,4 @@
-package com.ion.connecteasedesktop
+package __APP_ID__
 
 import android.Manifest.permission.*
 import android.annotation.SuppressLint

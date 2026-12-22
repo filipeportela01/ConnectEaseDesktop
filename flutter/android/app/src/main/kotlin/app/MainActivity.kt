@@ -1,4 +1,4 @@
-package com.ion.connecteasedesktop
+package __APP_ID__
 
 /**
  * Handle events from flutter

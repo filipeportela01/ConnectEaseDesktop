@@ -8,7 +8,7 @@
 	<string>__APPLE_TEAM_ID__</string>
 	<key>provisioningProfiles</key>
 	<dict>
-		<key>com.ion.connecteasedesktop</key>
+		<key>__APP_ID__</key>
 		<string>__IOS_PROFILE_NAME__</string>
 	</dict>
 </dict>

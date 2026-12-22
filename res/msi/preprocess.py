@@ -93,7 +93,7 @@ def make_parser():
         "-m",
         "--manufacturer",
         type=str,
-        default="ION Sistemas",
+        default="__COMPANY__",
         help="The app manufacturer.",
     )
     return parser

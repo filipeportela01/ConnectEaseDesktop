@@ -724,7 +724,7 @@ extension WindowsTargetExt on int {
 const kCheckSoftwareUpdateFinish = 'check_software_update_finish';
 
 const kBrandName = 'ConnectEaseDesktop';
-const kBrandCompany = 'ION Sistemas';
+const kBrandCompany = '__COMPANY__';
 const kBrandSourceUrl = 'https://github.com/filipeportela01/ConnectEaseDesktop';
 const kBrandSourceLabel = 'github.com/filipeportela01/ConnectEaseDesktop';
 const kBrandPrivacyUrl =
