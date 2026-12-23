@@ -1,4 +1,4 @@
-// PROVA spike/ios-broadcast: transmite a tela do iPhone pelo servidor do ConnectEase (Rust).
+// Transmite a tela do iPhone pelo servidor do ConnectEase (Rust).
 // Sem App Group: a extensão tem ID e configuração próprios; ID, senha e memória chegam
 // ao vendedor por notificação local.
 import ReplayKit

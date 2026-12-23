@@ -1,4 +1,4 @@
-// PROVA spike/ios-broadcast: entrada C chamada pela Broadcast Upload Extension do iOS.
+// Entrada C chamada pela Broadcast Upload Extension do iOS.
 // A extensão sobe o servidor com configuração própria (sem App Group) e só por senha
 // temporária, porque não tem tela para o "aceitar".
 use base::config::keys::{OPTION_APPROVE_MODE, OPTION_VERIFICATION_METHOD};

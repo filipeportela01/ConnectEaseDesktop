@@ -1,4 +1,4 @@
-// PROVA spike/ios-broadcast: funções C exportadas por src/ios_broadcast.rs (liblibrustdesk.a).
+// Funções C exportadas por src/ios_broadcast.rs (liblibrustdesk.a).
 #include <stddef.h>
 #include <stdint.h>
 

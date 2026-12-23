@@ -1,4 +1,4 @@
-// Captura de tela no iOS (PROVA spike/ios-broadcast).
+// Captura de tela no iOS.
 // A Broadcast Upload Extension (ReplayKit) entrega cada quadro em BGRA por `push_frame`;
 // o Capturer só copia o último quadro novo. Não há controle: o iOS não permite.
 use crate::{Frame, Pixfmt, TraitCapturer, TraitPixelBuffer};
