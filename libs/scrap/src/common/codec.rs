@@ -1036,6 +1036,9 @@ fn disable_av1() -> bool {
     std::mem::size_of::<usize>() == 4
 }
 
+#[cfg(target_os = "ios")]
+pub fn test_av1() {}
+
 #[cfg(not(target_os = "ios"))]
 pub fn test_av1() {
     use base::config::keys::OPTION_AV1_TEST;

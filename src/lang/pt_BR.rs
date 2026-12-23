@@ -791,5 +791,13 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("receive-folder-saved-tip", "Salvo em"),
         ("receive-folder-failed-tip", "Não foi possível salvar na pasta de recebimento; o arquivo ficou na pasta do aplicativo."),
         ("receive-folder-lost-access-tip", "O acesso à pasta de recebimento foi perdido; o arquivo ficou na pasta do aplicativo. Escolha a pasta de novo em Configurações."),
+        ("ios-share-title", "Compartilhar tela"),
+        ("ios-share-desc", "O analista vai ver tudo o que aparecer na sua tela, inclusive outros aplicativos. Ele não controla o seu aparelho."),
+        ("ios-share-steps", "1. Toque no botão abaixo e confirme na janela do iOS.\n2. Aguarde a notificação com o seu ID e a senha.\n3. Informe os dois ao analista."),
+        ("ios-share-start", "Iniciar transmissão"),
+        ("ios-share-stop", "Para encerrar, toque no mesmo botão e escolha parar a transmissão."),
+        ("ios-share-simulator", "A transmissão da tela só funciona em um aparelho físico, não no simulador."),
+        ("ios-share-notifications-denied", "O ID e a senha chegam por notificação. Permita as notificações do RustDesk nos Ajustes do iOS e tente de novo."),
+        ("ios-share-unavailable", "Não foi possível abrir a janela de transmissão. Abra a Central de Controle, segure Gravação de Tela e escolha RustDesk."),
     ].iter().cloned().collect();
 }

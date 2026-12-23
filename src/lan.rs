@@ -23,6 +23,11 @@ use std::{
 
 type Message = RendezvousMessage;
 
+#[cfg(target_os = "ios")]
+pub(super) fn start_listening() -> ResultType<()> {
+    Ok(())
+}
+
 #[cfg(not(target_os = "ios"))]
 pub(super) fn start_listening() -> ResultType<()> {
     let addr = SocketAddr::from(([0, 0, 0, 0], get_broadcast_port()));

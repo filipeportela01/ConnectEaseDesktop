@@ -288,5 +288,13 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("receive-folder-saved-tip", "Saved to"),
         ("receive-folder-failed-tip", "Could not save to the receive folder; the file was kept in the app folder."),
         ("receive-folder-lost-access-tip", "Access to the receive folder was lost; the file was kept in the app folder. Choose the folder again in Settings."),
+        ("ios-share-title", "Share screen"),
+        ("ios-share-desc", "The technician will see everything on your screen, including other apps. They cannot control your device."),
+        ("ios-share-steps", "1. Tap the button below and confirm in the iOS window.\n2. Wait for the notification with your ID and password.\n3. Tell both to the technician."),
+        ("ios-share-start", "Start broadcast"),
+        ("ios-share-stop", "To stop, tap the same button again and choose to stop the broadcast."),
+        ("ios-share-simulator", "Screen broadcast only works on a physical device, not on the simulator."),
+        ("ios-share-notifications-denied", "Your ID and password arrive by notification. Allow notifications for RustDesk in the iOS Settings and try again."),
+        ("ios-share-unavailable", "Could not open the broadcast window. Open Control Center, press and hold Screen Recording and choose RustDesk."),
     ].iter().cloned().collect();
 }

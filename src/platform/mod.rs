@@ -89,6 +89,24 @@ pub fn get_active_username() -> String {
 #[cfg(target_os = "android")]
 pub const PA_SAMPLE_RATE: u32 = 48000;
 
+#[cfg(target_os = "ios")]
+pub fn get_active_username() -> String {
+    "iPhone".into()
+}
+
+#[cfg(target_os = "ios")]
+pub struct WakeLock;
+
+#[cfg(target_os = "ios")]
+pub fn get_wakelock(_display: bool) -> WakeLock {
+    WakeLock
+}
+
+#[cfg(target_os = "ios")]
+pub fn resolutions(_name: &str) -> Vec<base::message_proto::Resolution> {
+    Vec::new()
+}
+
 #[cfg(target_os = "android")]
 #[derive(Default)]
 pub struct WakeLock(Option<android_wakelock::WakeLock>);
