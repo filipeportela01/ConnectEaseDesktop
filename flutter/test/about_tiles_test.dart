@@ -7,6 +7,7 @@ import 'package:settings_ui/settings_ui.dart';
 // The test font is about twice as wide as the real one, so this is shorter
 // than the text on screen.
 const _version = 'v: 1.5.0';
+const _translations = {'Version': 'v'};
 const _source = 'github.com/filipeportela01/ConnectEaseDesktop';
 
 Future<void> _pump(WidgetTester tester,
@@ -27,7 +28,8 @@ Future<void> _pump(WidgetTester tester,
           SettingsSection(
             title: const Text('About'),
             tiles: aboutVersionTiles(
-              version: _version,
+              tr: (key) => _translations[key] ?? key,
+              version: '1.5.0',
               sourceLabel: _source,
               onOpenSource: onOpenSource ?? () {},
             ),
