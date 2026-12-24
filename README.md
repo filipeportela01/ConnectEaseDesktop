@@ -13,6 +13,7 @@
 - Servidor e chave pública embutidos no build via variáveis de ambiente (nunca no código).
 - Chamada de voz e visualização de câmera desativadas (`src/brand.rs`, `flutter/lib/consts.dart`).
 - No iPhone, aba para compartilhar a tela, somente visualização ([docs/IOS-VER-TELA.md](docs/IOS-VER-TELA.md)).
+- Na tela "Sobre" do celular, o link do código-fonte tem linha própria ([docs/TELA-SOBRE.md](docs/TELA-SOBRE.md)).
 - Build conduzido pelo ambiente de build, fora deste repositório.
 
 O README original do RustDesk está em [docs/README-RustDesk.md](docs/README-RustDesk.md), com instruções detalhadas de compilação.
