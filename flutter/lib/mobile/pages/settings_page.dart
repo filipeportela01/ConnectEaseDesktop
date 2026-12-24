@@ -1070,7 +1070,8 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
           title: Text(translate("About")),
           tiles: [
             ...aboutVersionTiles(
-              version: translate("Version: ") + version,
+              tr: translate,
+              version: version,
               sourceLabel: kBrandSourceLabel,
               onOpenSource: () => launchUrl(Uri.parse(url)),
             ),
